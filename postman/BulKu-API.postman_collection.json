@@ -1,0 +1,2219 @@
+{
+ "info": {
+  "name": "BulKu API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Jalankan berurutan dari folder 1. Token tersimpan otomatis. Admin: email/password dari SEED_ADMIN_* di .env."
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://localhost:3000"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "refresh_token",
+   "value": ""
+  },
+  {
+   "key": "admin_token",
+   "value": ""
+  },
+  {
+   "key": "reset_token",
+   "value": ""
+  },
+  {
+   "key": "animal_type_id",
+   "value": ""
+  },
+  {
+   "key": "pet_id",
+   "value": ""
+  },
+  {
+   "key": "screening_id",
+   "value": ""
+  },
+  {
+   "key": "q1_id",
+   "value": ""
+  },
+  {
+   "key": "q1_opt1",
+   "value": ""
+  },
+  {
+   "key": "q1_opt2",
+   "value": ""
+  },
+  {
+   "key": "q2_id",
+   "value": ""
+  },
+  {
+   "key": "q2_opt1",
+   "value": ""
+  },
+  {
+   "key": "q2_opt2",
+   "value": ""
+  },
+  {
+   "key": "q3_id",
+   "value": ""
+  },
+  {
+   "key": "q3_opt1",
+   "value": ""
+  },
+  {
+   "key": "q3_opt2",
+   "value": ""
+  },
+  {
+   "key": "scan_id",
+   "value": ""
+  },
+  {
+   "key": "conversation_id",
+   "value": ""
+  },
+  {
+   "key": "provider_id",
+   "value": ""
+  },
+  {
+   "key": "booking_id",
+   "value": ""
+  },
+  {
+   "key": "session_id",
+   "value": ""
+  },
+  {
+   "key": "user_id",
+   "value": ""
+  },
+  {
+   "key": "condition_id",
+   "value": ""
+  },
+  {
+   "key": "kb_id",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Auth",
+   "item": [
+    {
+     "name": "Register",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/register",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "register"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fullName\": \"Budi Santoso\",\n  \"email\": \"budi@contoh.com\",\n  \"password\": \"Rahasia123\",\n  \"confirmPassword\": \"Rahasia123\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.accessToken) { pm.collectionVariables.set('token', j.data.accessToken); pm.collectionVariables.set('refresh_token', j.data.refreshToken); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/login",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"budi@contoh.com\",\n  \"password\": \"Rahasia123\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.accessToken) { pm.collectionVariables.set('token', j.data.accessToken); pm.collectionVariables.set('refresh_token', j.data.refreshToken); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Refresh token",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/refresh",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "refresh"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.accessToken) { pm.collectionVariables.set('token', j.data.accessToken); pm.collectionVariables.set('refresh_token', j.data.refreshToken); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/logout",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "logout"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Lupa password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/forgot-password",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "forgot-password"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"budi@contoh.com\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.resetToken) pm.collectionVariables.set('reset_token', j.data.resetToken);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Reset password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/reset-password",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "reset-password"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"{{reset_token}}\",\n  \"newPassword\": \"Rahasia456\",\n  \"confirmPassword\": \"Rahasia456\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Ganti password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/change-password",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "change-password"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"currentPassword\": \"Rahasia123\",\n  \"newPassword\": \"Rahasia456\",\n  \"confirmPassword\": \"Rahasia456\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "2. Profil",
+   "item": [
+    {
+     "name": "Profil saya",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/me",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "me"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ubah profil",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/me",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "me"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fullName\": \"Budi S.\",\n  \"location\": \"Jakarta\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Unggah foto profil",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/me/photo",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "me",
+        "photo"
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "3. Hewan",
+   "item": [
+    {
+     "name": "Daftar jenis + ras (publik)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/animal-types",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "animal-types"
+       ]
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.length) { const k = j.data.find(t => t.name==='Kucing') || j.data[0]; pm.collectionVariables.set('animal_type_id', k.id); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah hewan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/pets",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Mochi\",\n  \"animalTypeId\": \"{{animal_type_id}}\",\n  \"sex\": \"betina\",\n  \"weightKg\": 3.5,\n  \"birthDate\": \"2023-01-10\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('pet_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar hewan saya",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Detail hewan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ubah hewan",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"weightKg\": 3.8\n}"
+      }
+     }
+    },
+    {
+     "name": "Unggah foto hewan",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/photo",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "photo"
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Lihat foto hewan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/photo",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "photo"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Hapus hewan",
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "4. Skrining gejala",
+   "item": [
+    {
+     "name": "Daftar pertanyaan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/screening-questions",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screening-questions"
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) { j.data.forEach((q,i)=>{ pm.collectionVariables.set('q'+(i+1)+'_id', q.id); pm.collectionVariables.set('q'+(i+1)+'_opt1', q.options[0].id); pm.collectionVariables.set('q'+(i+1)+'_opt2', q.options[q.options.length-1].id); }); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Mulai skrining",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/screenings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"petId\": \"{{pet_id}}\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('screening_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Jawab pertanyaan 1",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}/answers",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}",
+        "answers"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"questionId\": \"{{q1_id}}\",\n  \"optionId\": \"{{q1_opt1}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Jawab pertanyaan 2",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}/answers",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}",
+        "answers"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"questionId\": \"{{q2_id}}\",\n  \"optionId\": \"{{q2_opt1}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Jawab pertanyaan 3 (normal)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}/answers",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}",
+        "answers"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"questionId\": \"{{q3_id}}\",\n  \"optionId\": \"{{q3_opt1}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Jawab pertanyaan 3 (Tidak / ragu = darurat)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}/answers",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}",
+        "answers"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"questionId\": \"{{q3_id}}\",\n  \"optionId\": \"{{q3_opt2}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Selesaikan + lihat hasil",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}/complete",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}",
+        "complete"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Detail hasil",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/screenings/{{screening_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings",
+        "{{screening_id}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Riwayat skrining",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/screenings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "screenings"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "5. Pindai foto",
+   "item": [
+    {
+     "name": "Unggah frame (purpose: breed|skin|profile)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/scans",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "scans"
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "purpose",
+         "value": "skin",
+         "type": "text"
+        },
+        {
+         "key": "file",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('scan_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar pindai",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/scans",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "scans"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Detail pindai",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/scans/{{scan_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "scans",
+        "{{scan_id}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Lihat gambar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/scans/{{scan_id}}/image",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "scans",
+        "{{scan_id}}",
+        "image"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "6. Chatbot",
+   "item": [
+    {
+     "name": "Mulai percakapan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"petId\": \"{{pet_id}}\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('conversation_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Kirim pesan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations/{{conversation_id}}/messages",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations",
+        "{{conversation_id}}",
+        "messages"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"content\": \"Kucing saya muntah bola bulu, bagaimana?\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Kirim pesan darurat (uji)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations/{{conversation_id}}/messages",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations",
+        "{{conversation_id}}",
+        "messages"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"content\": \"kucing saya kejang\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Riwayat pesan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations/{{conversation_id}}/messages",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations",
+        "{{conversation_id}}",
+        "messages"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Daftar percakapan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Tutup percakapan",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/chat/conversations/{{conversation_id}}/close",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "chat",
+        "conversations",
+        "{{conversation_id}}",
+        "close"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "7. Klinik & booking",
+   "item": [
+    {
+     "name": "Klinik terdekat (publik)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/providers?lat=-6.2&lng=106.8",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "providers"
+       ],
+       "query": [
+        {
+         "key": "lat",
+         "value": "-6.2"
+        },
+        {
+         "key": "lng",
+         "value": "106.8"
+        }
+       ]
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.length) pm.collectionVariables.set('provider_id', j.data[0].id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Klinik darurat",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/providers?emergency=true",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "providers"
+       ],
+       "query": [
+        {
+         "key": "emergency",
+         "value": "true"
+        }
+       ]
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Slot klinik",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/providers/{{provider_id}}/slots?date=2027-01-15",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "providers",
+        "{{provider_id}}",
+        "slots"
+       ],
+       "query": [
+        {
+         "key": "date",
+         "value": "2027-01-15"
+        }
+       ]
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Buat booking",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/bookings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "bookings"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"petId\": \"{{pet_id}}\",\n  \"providerId\": \"{{provider_id}}\",\n  \"date\": \"2027-01-15\",\n  \"startTime\": \"16:00\",\n  \"reason\": \"Cek kulit\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('booking_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar booking saya",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/bookings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "bookings"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Batalkan booking",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/bookings/{{booking_id}}/cancel",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "bookings",
+        "{{booking_id}}",
+        "cancel"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "8. Riwayat sesi & sesi makan",
+   "item": [
+    {
+     "name": "Tambah sesi",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/sessions",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "sessions"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"sessionType\": \"grooming\",\n  \"sessionDate\": \"2026-12-01\",\n  \"sessionTime\": \"10:00\",\n  \"providerName\": \"Salon Hewan X\",\n  \"rating\": 4.5\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data) pm.collectionVariables.set('session_id', j.data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar sesi",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/sessions",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "sessions"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ubah sesi",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/sessions/{{session_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "sessions",
+        "{{session_id}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"notes\": \"Bagus\",\n  \"rating\": 5\n}"
+      }
+     }
+    },
+    {
+     "name": "Catat makan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/feedings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "feedings"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"foodType\": \"Kering\",\n  \"amountGrams\": 50\n}"
+      }
+     }
+    },
+    {
+     "name": "Statistik makan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/feedings/stats",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "feedings",
+        "stats"
+       ]
+      }
+     }
+    },
+    {
+     "name": "Daftar catatan makan",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/pets/{{pet_id}}/feedings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "pets",
+        "{{pet_id}}",
+        "feedings"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "9. Admin (butuh login admin)",
+   "item": [
+    {
+     "name": "Login admin",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/auth/login",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "auth",
+        "login"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@bulku.local\",\n  \"password\": \"Admin12345!\"\n}"
+      },
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "if (j.data && j.data.accessToken) { pm.collectionVariables.set('admin_token', j.data.accessToken); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Statistik dashboard",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/stats",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "stats"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Pengguna",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/users?search=&page=1&limit=20",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "users"
+       ],
+       "query": [
+        {
+         "key": "search",
+         "value": ""
+        },
+        {
+         "key": "page",
+         "value": "1"
+        },
+        {
+         "key": "limit",
+         "value": "20"
+        }
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ubah pengguna",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/users/{{user_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "users",
+        "{{user_id}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"isActive\": true\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Peran & izin",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/roles",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "roles"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Hewan (semua)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/pets",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "pets"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Skrining (semua)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/screenings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "screenings"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Booking (semua)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/bookings",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "bookings"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ubah status booking",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/bookings/{{booking_id}}/status",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "bookings",
+        "{{booking_id}}",
+        "status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"confirmed\"\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Percakapan chat (dicatat audit)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/chat/conversations",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "chat",
+        "conversations"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Audit log",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/audit-logs",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "audit-logs"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Jenis hewan: daftar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/animal-types",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "animal-types"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Jenis hewan: tambah",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/animal-types",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "animal-types"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Reptil\",\n  \"sortOrder\": 7\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Ras: tambah",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/breeds",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "breeds"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"animalTypeId\": \"{{animal_type_id}}\",\n  \"name\": \"Sphynx\"\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Kondisi: daftar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/conditions",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "conditions"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Kondisi: langkah perawatan",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/conditions/{{condition_id}}/care-steps",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "conditions",
+        "{{condition_id}}",
+        "care-steps"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"steps\": [\n    \"Langkah 1\",\n    \"Langkah 2\"\n  ]\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Aturan keselamatan: daftar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/safety-rules",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "safety-rules"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Aturan keselamatan: tambah",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/safety-rules",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "safety-rules"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"type\": \"emergency\",\n  \"phrase\": \"mata menonjol\"\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Basis pengetahuan: daftar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/kb-entries",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "kb-entries"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Basis pengetahuan: tambah",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/kb-entries",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "kb-entries"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"topic\": \"Kuku kucing panjang\",\n  \"species\": \"kucing\",\n  \"body\": \"Potong ujung kuku secara berkala dan sediakan tempat menggaruk.\"\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Basis pengetahuan: tandai ditinjau dokter",
+     "request": {
+      "method": "PATCH",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/kb-entries/{{kb_id}}/review",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "kb-entries",
+        "{{kb_id}}",
+        "review"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Klinik: daftar",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base_url}}/admin/providers",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "providers"
+       ]
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Klinik: ubah",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/providers/{{provider_id}}",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "providers",
+        "{{provider_id}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"phone\": \"0812 3456 7890\"\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Klinik: layanan",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base_url}}/admin/providers/{{provider_id}}/services",
+       "host": [
+        "{{base_url}}"
+       ],
+       "path": [
+        "admin",
+        "providers",
+        "{{provider_id}}",
+        "services"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"codes\": [\n    \"grooming\",\n    \"vaksinasi\"\n  ]\n}"
+      },
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{admin_token}}",
+         "type": "string"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

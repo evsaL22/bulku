@@ -1,0 +1,1 @@
+Taruh embeddings.npy, chunks.jsonl, config.json (isi rag_artifacts.zip dari notebook) di folder ini.

@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+uploads/*
+!uploads/.gitkeep
+*.log
+rag-service/rag_artifacts/*
+!rag-service/rag_artifacts/BACA-SAYA.txt
+__pycache__

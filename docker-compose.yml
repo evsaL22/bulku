@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bulku_postgres_container
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-bulku}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bulku_dev_pw}
+      POSTGRES_DB: ${DB_NAME:-bulku_db}
+    ports:
+      - "${DB_PORT:-5436}:5432"
+    volumes:
+      - bulku_pg_data:/var/lib/postgresql/data
+  # Layanan chatbot RAG (opsional). Jalankan dengan: docker compose --profile rag up -d --build
+  # Taruh hasil notebook di ./rag-service/rag_artifacts/ (embeddings.npy, chunks.jsonl, config.json).
+  rag:
+    profiles: ["rag"]
+    build: ./rag-service
+    container_name: bulku_rag_container
+    restart: unless-stopped
+    environment:
+      RAG_INTERNAL_KEY: ${RAG_INTERNAL_KEY:?isi RAG_INTERNAL_KEY di .env}
+      RAG_ARTIFACTS: /srv/rag_artifacts
+      RAG_MIN_SCORE: ${RAG_MIN_SCORE:-0.86}
+    volumes:
+      - ./rag-service/rag_artifacts:/srv/rag_artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"   # hanya bisa diakses dari komputer ini
+volumes:
+  bulku_pg_data:
