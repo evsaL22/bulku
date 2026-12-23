@@ -4,6 +4,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CommonModule } from './common/common.module';
 import { buildDataSourceOptions } from './config/data-source';
+import { AiModule } from './modules/ai/ai.module';
 import { AuthModule } from './modules/auth/auth.controller';
 import { MeModule } from './modules/me/me.module';
 import { AdminModule } from './modules/admin/admin.module';
@@ -37,6 +38,7 @@ function validateEnv(env: Record<string, unknown>) {
     ChatModule,
     CareModule,
     AdminModule,
+    AiModule,
   ],
 })
 export class AppModule {}
