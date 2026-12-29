@@ -1,3 +1,4 @@
+import { AvatarModule } from './modules/avatar/avatar.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -39,6 +40,7 @@ function validateEnv(env: Record<string, unknown>) {
     CareModule,
     AdminModule,
     AiModule,
+    AvatarModule,
   ],
 })
 export class AppModule {}
