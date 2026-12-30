@@ -1,3 +1,4 @@
+import { HistoryModule } from './modules/history/history.module';
 import { AvatarModule } from './modules/avatar/avatar.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
@@ -40,6 +41,7 @@ function validateEnv(env: Record<string, unknown>) {
     CareModule,
     AdminModule,
     AiModule,
+    HistoryModule,
     AvatarModule,
   ],
 })
