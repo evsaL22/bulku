@@ -42,3 +42,7 @@ export class ChangePasswordDto {
   @IsString() @Matches(PASSWORD_REGEX, { message: PASSWORD_MESSAGE }) newPassword: string;
   @IsString() @Match('newPassword') confirmPassword: string;
 }
+
+export class GoogleLoginDto {
+  @IsString() @MaxLength(4096) idToken: string;
+}

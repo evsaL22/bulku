@@ -15,6 +15,7 @@ import { AuthService } from './auth.service';
 import {
   ChangePasswordDto,
   ForgotPasswordDto,
+  GoogleLoginDto,
   LoginDto,
   RefreshDto,
   RegisterDto,
@@ -41,6 +42,15 @@ export class AuthController {
   @Post('login')
   login(@Body() dto: LoginDto, @ClientInfo() c: ClientInfoType) {
     return this.auth.login(dto, c);
+  }
+
+  @Public()
+  @Throttle(STRICT)
+  @HttpCode(200)
+  @ResponseMessage('Login berhasil')
+  @Post('google')
+  google(@Body() dto: GoogleLoginDto, @ClientInfo() c: ClientInfoType) {
+    return this.auth.googleLogin(dto, c);
   }
 
   @Public()

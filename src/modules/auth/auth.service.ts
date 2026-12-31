@@ -20,6 +20,7 @@ import { DUMMY_HASH, hashPassword, randomToken, sha256, verifyPassword } from '.
 import {
   ChangePasswordDto,
   ForgotPasswordDto,
+  GoogleLoginDto,
   LoginDto,
   RefreshDto,
   RegisterDto,
@@ -149,6 +150,57 @@ export class AuthService {
     if (!user.isActive) throw new UnauthorizedException('Akun tidak aktif');
 
     await this.users.update(user.id, { failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() });
+    return { user: publicUser(user), ...(await this.issueTokens(user.id, client)) };
+  }
+
+  /** Menukar ID token Firebase (login Google) dengan token BulKu. */
+  async googleLogin(dto: GoogleLoginDto, client: ClientInfoType) {
+    const key = this.cfg.get<string>('FIREBASE_API_KEY');
+    if (!key) throw new InternalServerErrorException('Login Google belum diatur di server');
+
+    // Firebase sendiri yang memeriksa keaslian dan masa berlaku token
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${key}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: dto.idToken }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new UnauthorizedException('Token Google tidak valid');
+    const account = ((await res.json()) as {
+      users?: {
+        email?: string;
+        emailVerified?: boolean;
+        displayName?: string;
+        providerUserInfo?: { providerId: string }[];
+      }[];
+    }).users?.[0];
+    const fromGoogle = account?.providerUserInfo?.some((p) => p.providerId === 'google.com');
+    if (!account?.email || !account.emailVerified || !fromGoogle) {
+      throw new UnauthorizedException('Akun Google tidak terverifikasi');
+    }
+
+    const email = account.email.toLowerCase();
+    let user = await this.users.findOne({ where: { email }, withDeleted: true });
+    if (user && (!user.isActive || user.deletedAt)) throw new UnauthorizedException('Akun tidak aktif');
+
+    if (!user) {
+      const role = await this.roles.findOne({ where: { name: 'user' } });
+      if (!role) throw new InternalServerErrorException();
+      const fullName = (account.displayName || email.split('@')[0]).slice(0, 120);
+      const base = fullName.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) || 'user';
+      user = await this.users.save(
+        this.users.create({
+          fullName,
+          email,
+          username: `${base}${randomInt(1000, 999999)}`,
+          passwordHash: await hashPassword(randomToken(32)),
+          roles: [role],
+        }),
+      );
+      await this.audit.log(user.id, 'auth.register_google', 'user', user.id, undefined, client);
+    }
+
+    await this.users.update(user.id, { lastLoginAt: new Date() });
     return { user: publicUser(user), ...(await this.issueTokens(user.id, client)) };
   }
 

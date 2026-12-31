@@ -1,5 +1,5 @@
 import {
-  BadRequestException, Controller, Get, Module, NotFoundException, Param, ParseUUIDPipe, Put,
+  BadRequestException, Controller, Delete, Get, Module, NotFoundException, Param, ParseUUIDPipe, Put,
   UploadedFile, UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -39,6 +39,46 @@ export class AvatarController {
        JOIN pets p ON p.id = a.pet_id WHERE p.owner_id = $1`,
       [user.id],
     );
+  }
+
+  private async userTable() {
+    await this.db.query(
+      'CREATE TABLE IF NOT EXISTS user_avatars (user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data text NOT NULL)',
+    );
+  }
+
+  private toDataUri(file?: Express.Multer.File) {
+    const bytes = file?.buffer;
+    const isPng = bytes?.subarray(0, 4).toString('hex') === '89504e47';
+    const isJpeg = bytes?.subarray(0, 3).toString('hex') === 'ffd8ff';
+    if (!bytes || (!isPng && !isJpeg)) throw new BadRequestException('Foto harus JPG atau PNG');
+    return `data:image/${isPng ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`;
+  }
+
+  @Get('me')
+  async mine(@CurrentUser() user: AuthUser) {
+    await this.userTable();
+    const rows = await this.db.query('SELECT data FROM user_avatars WHERE user_id = $1', [user.id]);
+    return { data: rows[0]?.data ?? null };
+  }
+
+  @Put('me')
+  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage(), limits: { fileSize: MAX_BYTES, files: 1 } }))
+  async saveMine(@CurrentUser() user: AuthUser, @UploadedFile() file?: Express.Multer.File) {
+    const data = this.toDataUri(file);
+    await this.userTable();
+    await this.db.query(
+      'INSERT INTO user_avatars (user_id, data) VALUES ($1, $2) ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data',
+      [user.id, data],
+    );
+    return { saved: true };
+  }
+
+  @Delete('me')
+  async removeMine(@CurrentUser() user: AuthUser) {
+    await this.userTable();
+    await this.db.query('DELETE FROM user_avatars WHERE user_id = $1', [user.id]);
+    return { removed: true };
   }
 
   @Put(':petId')
