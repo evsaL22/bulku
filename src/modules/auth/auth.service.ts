@@ -45,6 +45,7 @@ export function publicUser(u: User) {
     createdAt: u.createdAt,
   };
 }
+import { assertMailReady, sendResetCode } from './mailer';
 
 @Injectable()
 export class AuthService {
@@ -234,6 +235,8 @@ export class AuthService {
   }
 
   async forgotPassword(dto: ForgotPasswordDto, client: ClientInfoType) {
+    const dev = this.cfg.get('NODE_ENV') === 'development';
+    if (!dev) assertMailReady();
     const user = await this.users.findOne({ where: { email: dto.email } });
     let resetToken: string | undefined;
     if (user?.isActive) {
@@ -245,8 +248,15 @@ export class AuthService {
         expiresAt: new Date(Date.now() + RESET_TTL_MINUTES * 60_000),
       });
       await this.audit.log(user.id, 'auth.forgot_password', 'user', user.id, undefined, client);
-      if (this.cfg.get('NODE_ENV') !== 'production') resetToken = raw;
-      // Produksi: kirim `raw` lewat email di sini (belum ada layanan email).
+      if (dev) {
+        resetToken = raw;
+      } else {
+        try {
+          await sendResetCode(user.email, raw, RESET_TTL_MINUTES);
+        } catch (error) {
+          console.error('Gagal mengirim email reset', error);
+        }
+      }
     }
     // jawaban sama apa pun hasilnya, supaya email terdaftar tidak bisa ditebak
     return resetToken ? { resetToken } : null;
